@@ -1,0 +1,177 @@
+<div class="body-wrapper">
+    <div class="container-fluid">
+      <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
+        <div class="card-body px-4 py-3">
+          <div class="row align-items-center">
+            <div class="col-9">
+              <h4 class="fw-semibold mb-8">Typeahead</h4>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item">
+                    <a class="text-muted text-decoration-none" href="index.html">Home</a>
+                  </li>
+                  <li class="breadcrumb-item" aria-current="page">Typeahead</li>
+                </ol>
+              </nav>
+            </div>
+            <div class="col-3">
+              <div class="text-center mb-n5">
+                <img src="../assets/images/breadcrumb/ChatBc.png" alt="modernize-img" class="img-fluid mb-n4">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+  
+  
+  
+  
+  
+  
+      <div class="col-12">
+        <!-- start Default Form Elements -->
+        <div class="card card-body">
+          <h4 class="card-title">Créer une nouvelle offre d'emploi</h4>
+         <br>
+  
+          <form class="form-horizontal" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">Titre du poste
+                <span class="help"> e.x. "Technicien Agricole"</span>
+              </label>
+              <input type="text" class="form-control" value="Technicien Agr..." [(ngModel)]="registerData.titreDuPoste"
+                name="titreDuPoste">
+            </div>
+  
+            <div class="mb-3">
+              <label class="form-label" for="example-email">Mission Principale
+                <span class="help">
+                  e.x. "Examiner nos terres"</span>
+              </label>
+              <!-- <input type="email" id="example-email" name="example-email" class="form-control" placeholder="Email"> -->
+              <input type="" class="form-control" id="" name="missionsPrincipales"
+                [(ngModel)]="registerData.missionsPrincipales"
+                placeholder="exemple : chargé de s'occuper de notre petite ferme ...">
+            </div>
+  
+  
+            <div class="mb-3">
+              <label class="form-label">Lieu</label>
+              <!-- <input type="text" class="form-control" placeholder="placeholder"> -->
+              <input type="" class="form-control" id="" [(ngModel)]="registerData.lieuDAffectation"
+                name="lieuDAffectation" placeholder="exemple : chargé de s'occuper de notre petite ferme ...">
+  
+            </div>
+  
+            <div class="mb-3">
+              <label class="form-label">Profil Rechercher</label>
+              <!-- <textarea class="form-control" rows="5"></textarea> -->
+              <textarea id="" cols="30" rows="5" class="form-control" name="profilRechercher"
+                placeholder="Description du profil ..." [(ngModel)]="registerData.profilRechercher">
+              </textarea>
+            </div>
+  
+  
+            <div>
+              <label class="form-label fw-bold mb-3">Comment postuler ?</label>
+  
+              <div class="mb-3 p-3 border rounded">
+                <!-- Option Email -->
+                <div class="form-check mb-2">
+                  <input type="checkbox" class="form-check-input" id="postulerEmail"
+                    [(ngModel)]="registerData.postuler.parEmail" name="postulerEmail">
+                  <label class="form-check-label d-flex align-items-center" for="postulerEmail">
+                    <i class="bi bi-envelope me-2"></i> Envoyer par Email
+                  </label>
+                </div>
+  
+                <div *ngIf="registerData.postuler.parEmail" class="ms-4 mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text">
+                      <i class="bi bi-at"></i>
+                    </span>
+                    <input type="email" class="form-control" [(ngModel)]="registerData.emailValue"
+                      placeholder="contact@exemple.com">
+                  </div>
+                  <small class="text-muted">L'email où les candidats doivent envoyer leur dossier</small>
+                </div>
+  
+                <!-- Option Téléphone -->
+                <div class="form-check mb-2">
+                  <input type="checkbox" class="form-check-input" id="postulerTel"
+                    [(ngModel)]="registerData.postuler.parTel" name="postulerTel">
+                  <label class="form-check-label d-flex align-items-center" for="postulerTel">
+                    <i class="bi bi-telephone me-2"></i> Contacter par téléphone
+                  </label>
+                </div>
+  
+                <div *ngIf="registerData.postuler.parTel" class="ms-4 mb-3">
+                  <div class="input-group">
+                    <span class="input-group-text">
+                      <i class="bi bi-phone"></i>
+                    </span>
+                    <input type="tel" class="form-control" [(ngModel)]="registerData.telValue"
+                      placeholder="+261 34 00 123 45">
+                  </div>
+                  <small class="text-muted">Numéro disponible pour les appels/WhatsApp</small>
+                </div>
+  
+                <!-- Option CV -->
+                <div class="form-check">
+                  <input type="checkbox" id="postulerCv" [(ngModel)]="registerData.postuler.parCv" name="postulerCv"
+                    class="form-check-input">
+                  <label class="form-check-label d-flex align-items-center" for="postulerCv">
+                    <i class="bi bi-file-earmark-arrow-up me-2"></i> Déposer son CV sur la plateforme
+                  </label>
+                </div>
+                <div *ngIf="registerData.postuler.parCv" class="ms-4 mt-2">
+                  <small class="text-muted"><i class="bi bi-info-circle"></i> Un formulaire spécial sera
+                    disponible pour les candidats</small>
+                </div>
+              </div>
+            </div>
+  
+  
+  
+            <!-- Ajoute ce bloc où tu veux dans ton <form> -->
+            <label for="dateLimiteDepot" class="form-label">Date limite</label>
+            <div class="input-group mb-4">
+              <span class="input-group-text">
+                <i class="bi bi-calendar-event"></i>
+              </span>
+              <input type="date" class="form-control" [(ngModel)]="registerData.dateLimiteDepot" name="dateLimiteDepot">
+            </div>
+  
+  
+            <div class="mb-3">
+              <label class="form-label">Default file upload</label>
+              <!-- <input type="file" class="form-control"> -->
+              <div class="input-group">
+                <input type="file" class="form-control" (change)="onFileSelected($event)" accept="image/*">
+                <button class="btn btn-outline-secondary" type="button" (click)="uploadImage()"
+                  [disabled]="!selectedFile">
+                  <i class="bi bi-cloud-upload"></i> Uploader
+                </button>
+              </div>
+              <small class="text-muted">Formats acceptés: JPG, PNG, GIF (max 2MB)</small>
+            </div>
+  
+            <div class="d-grid gap-2 mt-5">
+              <button type="submit" class="btn btn-color btn-lg fw-bold py-3 btn btn-success">
+                <i class="bi bi-plus-circle me-2"></i>
+                Créer l'offre d'emploi
+              </button>
+            </div>
+  
+  
+          </form>
+        </div>
+        <!-- end Default Form Elements -->
+      </div>
+  
+  
+  
+  
+    </div>
+  </div>

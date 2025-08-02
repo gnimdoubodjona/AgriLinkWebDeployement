@@ -1,0 +1,60 @@
+<!-- <div class="mb-3">
+    <label for="formFile" class="form-label">Default file input example</label>
+    <input class="form-control" type="file" id="formFile">
+  </div> -->
+
+
+  <div class="modal-content">
+    <div class="modal-header bg-primary text-white">
+      <h5 class="modal-title">
+        Postuler à l'offre : <span class="fw-bold">{{ selectedOffre?.detailRecrutementResponse?.titreDuPoste }}</span>
+      </h5>
+      <button type="button" class="btn-close btn-close-white" (click)="closeModal()" aria-label="Close"></button>
+    </div>
+  
+    <div class="modal-body">
+      <form #postulationForm="ngForm" (ngSubmit)="onSubmit()">
+        <!-- Section Upload CV -->
+        <div class="mb-4">
+          <label for="cvUpload" class="form-label fw-bold">Votre CV (PDF uniquement)*</label>
+          <input 
+            type="file" 
+            class="form-control" 
+            id="cvUpload"
+            (change)="onFileSelected($event)"
+            accept=".pdf"
+            required
+          >
+          <div class="form-text">Taille maximale : 2MB</div>
+        </div>
+  
+        <!-- Feedback Upload -->
+        <div *ngIf="isUploading" class="alert alert-info">
+          <div class="d-flex align-items-center">
+            <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+            <span>Envoi du CV en cours...</span>
+          </div>
+        </div>
+  
+        <!-- Message d'erreur -->
+        <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+          {{ errorMessage }}
+        </div>
+  
+        <!-- Boutons d'action -->
+        <div class="modal-footer border-0 pt-4">
+          <button type="button" class="btn btn-outline-secondary" (click)="closeModal()">
+            Annuler
+          </button>
+          <button 
+            type="submit" 
+            class="btn btn-primary" 
+            [disabled]="!postulationForm.valid || isUploading"
+          >
+            <span *ngIf="isUploading" class="spinner-border spinner-border-sm me-2"></span>
+            {{ isUploading ? 'Envoi en cours...' : 'Postuler' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>

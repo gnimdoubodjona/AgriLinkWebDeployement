@@ -1,0 +1,151 @@
+<div class="body-wrapper">
+    <div class="container-fluid">
+        <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
+            <div class="card-body px-4 py-3">
+                <div class="row align-items-center">
+                    <div class="col-9">
+                        <h4 class="fw-semibold mb-8">Liste des offres</h4>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item">
+                                    <a class="text-muted text-decoration-none" routerLink="['/dashboard">Accueil</a>
+                                </li>
+                                <li class="breadcrumb-item" aria-current="page">Liste des offres d'emploi</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="col-3">
+                        <div class="text-center mb-n5">
+                            <img src="../assets/images/breadcrumb/ChatBc.png" alt="modernize-img"
+                                class="img-fluid mb-n4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-lg-4 col-md-6" *ngFor="let offre of allOffres.slice(startIndex, endIndex)">
+                <!-- Card -->
+                <div class="card">
+                   
+                    <img class="card-img-top img-responsive" *ngIf="offre.imageUrl; else defaultImage"
+                        [src]="offre.imageUrl" alt="Image offre" style="height: 250px; object-fit: cover;" />
+
+
+                    <ng-template #defaultImage>
+                        <img src="assets/images/blog/blog-img1.jpg" alt="Image par défaut"
+                            class="card-img-top img-responsive" style="max-height: 200px; object-fit: cover;" />
+                    </ng-template>
+
+                    <div class="card-body">
+
+
+
+                        <h4 class="card-title">{{ offre.detailRecrutementResponse.titreDuPoste }}</h4>
+                        <p class="card-text">
+                            {{ offre.detailRecrutementResponse.missionsPrincipales | slice:0:120 }}...
+                            <a href="javascript:void(0)" (click)="openModalDetails(offre)" data-bs-toggle="modal"
+                                data-bs-target="#offreModal">
+                                Voir plus...
+                            </a>
+                        </p>
+                        <!-- <a href="javascript:void(0)" class="btn btn-primary">Postuler maintenant</a> -->
+                        <button *ngIf="!hasPostulated(offre.trackingId)" class="btn btn-color btn btn-success fw-semibold"
+                            (click)="openModal(offre)">
+                            <i class="bi-send-fill me-2"></i>
+                            Postuler maintenant
+                        </button>
+
+                        <button *ngIf="hasPostulated(offre.trackingId)" class="btn btn-secondary fw-semibold">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            Voir ma candidature
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal unique -->
+    <div class="modal fade" id="offreModal" tabindex="-1" aria-labelledby="offreModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="offreModalLabel">Détail de l'offre</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+                <div class="modal-body">
+                    <ng-container *ngIf="selectedOffre">
+                        <h5 class="mb-3">Titre : {{ selectedOffre.detailRecrutementResponse.titreDuPoste }}</h5>
+
+                        <div class="mb-3">
+                            <h6 class="fw-semibold text-dark mb-2">Description du poste</h6>
+                            <p>{{ selectedOffre.detailRecrutementResponse.missionsPrincipales }}</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 class="fw-semibold text-dark mb-2">Profil recherché :</h6>
+                            <p>{{ selectedOffre.detailRecrutementResponse.profilRechercher }}</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 class="fw-semibold text-dark mb-2">Lieu :</h6>
+                            <p>{{ selectedOffre.detailRecrutementResponse.lieuDAffectation }}</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 class="fw-semibold text-dark mb-2">Comment postuler :</h6>
+                            <div class="postulation-methods">
+                                <ng-container *ngIf="selectedOffre.detailRecrutementResponse.commentPostuler">
+                                    <div *ngFor="let method of getPostulationMethods(selectedOffre)"
+                                        class="method-item mb-2">
+                                        <div *ngIf="method.type === 'email'" class="d-flex align-items-center">
+                                            <i class="bi bi-envelope-fill me-2 text-primary"></i>
+                                            <span>Envoyer votre candidature par email: <strong>{{ method.value ||
+                                                    'Veuillez contacter l\'employeur' }}</strong></span>
+                                        </div>
+                                        <div *ngIf="method.type === 'tel'" class="d-flex align-items-center">
+                                            <i class="bi bi-telephone-fill me-2 text-success"></i>
+                                            <span>Contacter par téléphone: <strong>{{ method.value || 'Veuillez
+                                                    contacter l\'employeur' }}</strong></span>
+                                        </div>
+                                        <div *ngIf="method.type === 'cv'" class="d-flex align-items-center">
+                                            <i class="bi bi-file-earmark-pdf-fill me-2 text-danger"></i>
+                                            <span>Envoyer votre CV en cliquant sur le bouton "Postuler"</span>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+
+
+                        <div class="mb-3">
+                            Posté par : {{ selectedOffre.utilisateurProfilResponse.nom }} {{
+                            selectedOffre.utilisateurProfilResponse.prenoms }}
+                        </div>
+
+                        <div class="text-center">
+                            <p class="fw-semibold">
+                                <i class="bi bi-calendar-event me-2"></i>
+                                Postuler avant le <span class="text-danger fw-bold">{{ selectedOffre.dateLimiteDepot
+                                    }}</span>
+                            </p>
+                        </div>
+                    </ng-container>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center mt-1 mb-4">
+        <button class="btn btn btn-color btn btn-outline-success me-2" (click)="previousPage()" [disabled]="currentPage === 1">
+            <i class="bi bi-arrow-left-circle"></i>
+        </button>
+        <button class="btn btn btn-color btn btn-outline-success" (click)="nextPage()" [disabled]="endIndex >= allOffres.length">
+            <i class="bi bi-arrow-right-circle"></i>
+        </button>
+    </div>

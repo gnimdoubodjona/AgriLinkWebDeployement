@@ -1,0 +1,56 @@
+
+<div id="main-wrapper" class="auth-customizer-none">
+    <div
+      class="position-relative overflow-hidden radial-gradient min-vh-100 w-100 d-flex align-items-center justify-content-center">
+      <div class="d-flex align-items-center justify-content-center w-100">
+        <div class="row justify-content-center w-100">
+          <div class="col-md-8 col-lg-6 col-xxl-3 auth-card">
+            <div class="card mb-0">
+              <div class="card-body">
+                <a href="index.html" class="text-nowrap logo-img text-center d-block mb-5 w-100">
+                  <img src="../assets/images/logos/dark-logo.svg" class="dark-logo" alt="Logo-Dark">
+                  </a>
+                <div class="row">
+                </div>
+                <div class="position-relative text-center my-4">
+                  <p class="mb-0 fs-4 px-3 d-inline-block bg-body text-dark z-index-5 position-relative">Connectez-vous maintenant!
+                  </p>
+                  <span class="border-top w-100 position-absolute top-50 start-50 translate-middle"></span>
+                </div>
+  
+  
+  
+  
+  
+  
+                <form (ngSubmit)="onSubmit()">
+                  <div class="mb-3">
+                    <label for="exampleInputEmail1" class="form-label">Email</label>
+                    <input type="email" class="form-control" [(ngModel)]="email" name="email" id="exampleInputEmail1" aria-describedby="emailHelp">
+                  </div>
+                  <div class="mb-4">
+                    <label for="exampleInputPassword1" class="form-label">Mot de passe</label>
+                    <input type="password" [(ngModel)]="password" name="password" class="form-control" id="exampleInputPassword1">
+                  </div>
+                  
+                  <!-- <a href="index.html" class="btn btn-primary w-100 py-8 mb-4 rounded-2" type="submit">Connexion</a> -->
+                   <button type="submit" class="btn btn-primary w-100 py-8 mb-4 rounded-2">Connexion</button>
+                  <div class="d-flex align-items-center justify-content-center">
+                    <p class="fs-4 mb-0 fw-medium">Nouveau sur Agri_Link? </p>
+                    <a class="text-primary fw-medium ms-2" [routerLink]="['/register']">Créez votre compte</a>
+                  </div>
+                </form>
+  
+  
+  
+  
+  
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+  
+    

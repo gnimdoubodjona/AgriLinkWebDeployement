@@ -1,0 +1,167 @@
+<div id="main-wrapper" class="auth-customizer-none">
+    <div
+        class="position-relative overflow-hidden radial-gradient min-vh-100 w-100 d-flex align-items-center justify-content-center">
+        <div class="d-flex align-items-center justify-content-center w-100">
+            <div class="row justify-content-center w-100">
+                <div class="col-md-8 col-lg-6 col-xxl-3 auth-card">
+                    <div class="card mb-0">
+                        <div class="card-body">
+                            <a href="index.html" class="text-nowrap logo-img text-center d-block mb-5 w-100">
+                                <img src="../assets/images/logos/dark-logo.svg" class="dark-logo" alt="Logo-Dark">
+                               </a>
+
+                            <div class="position-relative text-center my-4">
+                                <p class="mb-0 fs-4 px-3 d-inline-block bg-white z-index-5 position-relative">Inscrivez vous maintenant!</p>
+                                <span
+                                    class="border-top w-100 position-absolute top-50 start-50 translate-middle"></span>
+                            </div>
+
+
+
+
+                            <form (ngSubmit)="onSubmit()" #registerForm="ngForm" novalidate>
+                                <!-- Nom -->
+                                <div class="mb-3">
+                                  <label for="nom" class="form-label">Nom</label>
+                                  <input
+                                    type="text"
+                                    class="form-control"
+                                    id="nom"
+                                    name="nom"
+                                    [(ngModel)]="registerData.nom"
+                                    required
+                                    #nom="ngModel"
+                                    [class.is-invalid]="nom.invalid && nom.touched"
+                                    placeholder="Votre nom"
+                                  />
+                                  <div class="invalid-feedback">Nom requis</div>
+                                </div>
+                              
+                                <!-- Prénoms -->
+                                <div class="mb-3">
+                                  <label for="prenoms" class="form-label">Prénoms</label>
+                                  <input
+                                    type="text"
+                                    class="form-control"
+                                    id="prenoms"
+                                    name="prenoms"
+                                    [(ngModel)]="registerData.prenoms"
+                                    required
+                                    #prenoms="ngModel"
+                                    [class.is-invalid]="prenoms.invalid && prenoms.touched"
+                                    placeholder="Vos prénoms"
+                                  />
+                                  <div class="invalid-feedback">Prénoms requis</div>
+                                </div>
+                              
+                                <!-- Email -->
+                                <div class="mb-3">
+                                  <label for="email" class="form-label">Adresse Email</label>
+                                  <input
+                                    type="email"
+                                    class="form-control"
+                                    id="email"
+                                    name="email"
+                                    [(ngModel)]="registerData.email"
+                                    required
+                                    #email="ngModel"
+                                    [class.is-invalid]="email.invalid && email.touched"
+                                    placeholder="exemple@email.com"
+                                  />
+                                  <div class="invalid-feedback">Email valide requis</div>
+                                </div>
+                              
+                                <!-- Rôle -->
+                                <div class="mb-3">
+                                  <label for="role" class="form-label">Rôle</label>
+                                  <select
+                                    class="form-select"
+                                    id="role"
+                                    name="role"
+                                    [(ngModel)]="registerData.role"
+                                    required
+                                    #role="ngModel"
+                                    [class.is-invalid]="role.invalid && role.touched"
+                                  >
+                                    <option value="">-- Sélectionner un rôle --</option>
+                                    <option *ngFor="let r of roles" [value]="r.nom">{{ r.nom }}</option>
+                                  </select>
+                                  <div class="invalid-feedback">Rôle requis</div>
+                                </div>
+                              
+                                <!-- Mot de passe -->
+                                <div class="mb-3">
+                                  <label for="mot_de_passe" class="form-label">Mot de passe</label>
+                                  <input
+                                    type="password"
+                                    class="form-control"
+                                    id="mot_de_passe"
+                                    name="mot_de_passe"
+                                    [(ngModel)]="registerData.mot_de_passe"
+                                    required
+                                    #mot_de_passe="ngModel"
+                                    [class.is-invalid]="mot_de_passe.invalid && mot_de_passe.touched"
+                                    placeholder="••••••••"
+                                  />
+                                  <div class="invalid-feedback">Mot de passe requis</div>
+                                  <!-- Force du mot de passe -->
+                                  <div class="password-strength mt-2">
+                                    <div class="progress" style="height: 5px;">
+                                      <div
+                                        class="progress-bar"
+                                        [ngClass]="getPasswordStrengthClass()"
+                                        [style.width]="getPasswordStrength() + '%'"
+                                      ></div>
+                                    </div>
+                                    <small class="text-muted">Force du mot de passe</small>
+                                  </div>
+                                </div>
+                              
+                                <!-- Confirmation mot de passe -->
+                                <div class="mb-4">
+                                  <label for="confirmer_mot_de_passe" class="form-label">Confirmer votre mot de passe </label>
+                                  <input
+                                    type="password"
+                                    class="form-control"
+                                    id="confirmer_mot_de_passe"
+                                    name="confirmer_mot_de_passe"
+                                    [(ngModel)]="registerData.confirmer_mot_de_passe"
+                                    required
+                                    #confirmer_mot_de_passe="ngModel"
+                                    [class.is-invalid]="(confirmer_mot_de_passe.invalid && confirmer_mot_de_passe.touched) || (motDePasseVerification && confirmer_mot_de_passe.touched)"
+                                    placeholder="••••••••"
+                                  />
+                                  <div class="invalid-feedback" *ngIf="confirmer_mot_de_passe.invalid && confirmer_mot_de_passe.touched">
+                                    Confirmation requise
+                                  </div>
+                                  <div class="invalid-feedback" *ngIf="motDePasseVerification && confirmer_mot_de_passe.touched">
+                                    Les mots de passe ne correspondent pas
+                                  </div>
+                                </div>
+                              
+                                <!-- Submit -->
+                                <button
+                                  type="submit"
+                                  class="btn btn-primary w-100 py-8 mb-4 rounded-2"
+                                  [disabled]="registerForm.invalid || motDePasseVerification"
+                                >
+                                  Inscription
+                                </button>
+                              
+                                <!-- Lien vers connexion -->
+                                <div class="d-flex align-items-center">
+                                  <p class="fs-4 mb-0 text-dark">Vous avez déjà un compte?</p>
+                                  <a class="text-primary fw-medium ms-2" routerLink="/login">Connectez vous ici !!!</a>
+                                </div>
+                              </form>
+                              
+
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
