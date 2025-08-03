@@ -1,1 +1,88 @@
-<p>reponse-aux-postulants works!</p>
+<div class="body-wrapper">
+    <div class="container-fluid">
+      <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
+        <div class="card-body px-4 py-3">
+          <div class="row align-items-center">
+            <div class="col-9">
+              <h4 class="fw-semibold mb-8">Notes</h4>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item">
+                    <a class="text-muted text-decoration-none" href="index.html">Home</a>
+                  </li>
+                  <li class="breadcrumb-item" aria-current="page">Notes</li>
+                </ol>
+              </nav>
+            </div>
+            <div class="col-3">
+              <div class="text-center mb-n5">
+                <img src="../assets/images/breadcrumb/ChatBc.png" alt="modernize-img" class="img-fluid mb-n4">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="nav nav-pills p-3 mb-3 rounded align-items-center card flex-row">
+        <li class="nav-item">
+          <a href="javascript:void(0)" class="
+                  nav-link
+                 gap-6
+                  note-link
+                  d-flex
+                  align-items-center
+                  justify-content-center
+                  active
+                  px-3 px-md-3
+                " id="all-category">
+            <i class="ti ti-list fill-white"></i>
+            <span class="d-none d-md-block fw-medium">Toutes les reponses</span>
+          </a>
+        </li>
+
+      </ul>
+      
+      <div class="tab-content">
+        <div id="note-full-container" class="note-has-grid row" *ngIf="!isLoading && reponse.length > 0">
+          <div class="col-md-4 single-note-item all-category" *ngFor="let rep of reponse">
+            <div class="card card-body">
+              <span class="side-stick"></span>
+              <h6 class="note-title text-truncate w-75 mb-0" data-noteheading="Book a Ticket for Movie"> {{ rep.recrutementResponse.detailRecrutementResponse.titreDuPoste }} </h6>
+              <p class="note-date fs-2"> Reçu le : date:'dd/MM/yyyy'</p>
+              <div class="note-content">
+                <p class="note-inner-content" data-notecontent="Blandit tempus porttitor aasfs. Integer posuere erat a ante venenatis."> Blandit
+                    {{ rep.motif }}. </p>
+              </div>
+              <div class="d-flex align-items-center">
+
+                <!-- <a href="javascript:void(0)" class="link me-1">
+                  <i class="ti ti-star fs-4 favourite-note"></i>
+                </a>
+                <a href="javascript:void(0)" class="link text-danger ms-2">
+                  <i class="ti ti-trash fs-4 remove-note"></i>
+                </a>  je dois ajouter juste en bas le badge avec l'état --> 
+                <div class="alert" [ngClass]="{
+                    'alert-success': rep.etat === 'ACCEPTER',
+                    'alert-danger': rep.etat === 'REFUSER',
+                    'alert-warning': rep.etat === 'EN_ATTENTE'
+                  }"></div>
+
+                
+              </div>
+            </div>
+          </div>
+
+          
+      </div>
+    </div>
+
+      <!-- Message si aucune réponse -->
+  <div *ngIf="!isLoading && reponse.length === 0" class="text-center py-5">
+    <div class="empty-state">
+      <i class="bi bi-inbox" style="font-size: 4rem; color: #6c757d;"></i>
+      <h4 class="text-muted mt-3">Aucune réponse disponible</h4>
+      <p class="text-muted">Vous n'avez reçu aucune réponse pour le moment.</p>
+    </div>
+  </div>
+  </div>
+
+

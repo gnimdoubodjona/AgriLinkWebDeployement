@@ -55,6 +55,7 @@ export class TableauPostulantsComponent implements OnInit {
 
     this.recrutementService.getPostulationsByOffre(this.recrutementId).subscribe({
       next: (data) => {
+        console.log('Données reçues:', data);
         this.postulants = data;
         this.isLoading = false;
       },
@@ -109,13 +110,29 @@ export class TableauPostulantsComponent implements OnInit {
 }
 
 
-  getEtatText(etat: string): string {
+  // getEtatText(etat: string): string {
+  //   const etats: Record<string, string> = {
+  //     'EN_ATTENTE': 'En attente',
+  //     'ACCEPTER': 'Accepté',
+  //     'REFUSER': 'Refusé'
+  //   };
+  //   return etats[etat] || etat;
+  // }
+  getEtatText(etat: string | null): string {
     const etats: Record<string, string> = {
       'EN_ATTENTE': 'En attente',
       'ACCEPTER': 'Accepté',
       'REFUSER': 'Refusé'
     };
-    return etats[etat] || etat;
+    
+    // Gère explicitement le cas null/undefined
+    return etat ? (etats[etat] || etat) : 'En attente';
+  }
+
+  
+
+  formatRole(role: string): string {
+    return role ? role.replace('ROLE_', '') : 'Aucun rôle';
   }
 
 }

@@ -4,13 +4,13 @@
             <div class="card-body px-4 py-3">
                 <div class="row align-items-center">
                     <div class="col-9">
-                        <h4 class="fw-semibold mb-8">Liste de mes offres</h4>
+                        <h4 class="fw-semibold mb-8">Liste des postulants pour l'offre sélectionnée</h4>
                         <nav aria-label="breadcrumb">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item">
                                     <a class="text-muted text-decoration-none" routerLink="['/dashboard">Accueil</a>
                                 </li>
-                                <li class="breadcrumb-item" aria-current="page">Mes offres</li>
+                                <li class="breadcrumb-item" aria-current="page">Postulants</li>
                             </ol>
                         </nav>
                     </div>
@@ -24,180 +24,146 @@
             </div>
         </div>
 
+        <!-- Liste vide -->
+        <div *ngIf="!isLoading && postulants.length === 0 && !errorMessage"
+            class="alert alert-info d-flex align-items-center" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            <div>Aucun postulant trouvé pour cette offre.</div>
+        </div>
+
 
         <!-- tableaux -->
-        <table class="table text-nowrap mb-0 align-middle">
+        <table class="table text-nowrap mb-0 align-middle" *ngIf="!isLoading && postulants.length > 0">
             <thead class="text-dark fs-4">
                 <tr>
                     <th>
-                        <h6 class="fs-4 fw-semibold mb-0">User</h6>
-                    </th>
-                    <th>
-                        <h6 class="fs-4 fw-semibold mb-0">Project Name</h6>
-                    </th>
-                    <th>
-                        <h6 class="fs-4 fw-semibold mb-0">Team</h6>
+                        <h6 class="fs-4 fw-semibold mb-0">Postulants</h6>
                     </th>
                     <th>
                         <h6 class="fs-4 fw-semibold mb-0">Status</h6>
                     </th>
                     <th>
-                        <h6 class="fs-4 fw-semibold mb-0">Budget</h6>
+                        <h6 class="fs-4 fw-semibold mb-0">Date de postulation</h6>
                     </th>
+                    <th>
+                        <h6 class="fs-4 fw-semibold mb-0">Cv</h6>
+                    </th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
-                <tr>
+                <tr *ngFor="let postulant of postulants; let i = index">
                     <td>
                         <div class="d-flex align-items-center">
-                            <img src="../assets/images/profile/user-3.jpg" class="rounded-circle" width="40" height="40">
+                            <!-- <img src="../assets/images/profile/user-2.jpg" class="rounded-circle" width="40" height="40"> -->
+
+                            <img class="rounded-circle" width="40" height="40"
+                                *ngIf="postulant.utilisateurProfilResponse?.imageProfil; else defaultImage"
+                                [src]="postulant.utilisateurProfilResponse?.imageProfil" alt="Image offre" />
+
+
+                            <ng-template #defaultImage>
+                                <img src="../assets/images/profile/user-2.jpg" class="rounded-circle" width="40"
+                                    height="40">
+                            </ng-template>
+
+
                             <div class="ms-3">
-                                <h6 class="fs-4 fw-semibold mb-0">Sunil Joshi</h6>
-                                <span class="fw-normal">Web Designer</span>
+                                <h6 class="fs-4 fw-semibold mb-0">{{ postulant.utilisateurProfilResponse?.nom || 'Non
+                                    renseigné' }} {{ postulant.utilisateurProfilResponse?.prenoms || 'Non renseigné' }}
+                                </h6>
+                                <span class="fw-normal">{{ formatRole(postulant.utilisateurProfilResponse.role)
+                                    }}</span>
                             </div>
                         </div>
                     </td>
+
                     <td>
-                        <p class="mb-0 fw-normal fs-4">Elite Admin</p>
+                        <span class="badge px-3 py-2" [ngClass]="{
+                      'bg-success': postulant.etat === 'ACCEPTER',
+                      'bg-warning text-dark': postulant.etat === 'EN_ATTENTE' || postulant.etat === null,
+                      'bg-danger': postulant.etat === 'REFUSER'
+                    }">
+                            {{ getEtatText(postulant.etat) }}
+                        </span>
                     </td>
+
                     <td>
-                        <div class="d-flex align-items-center">
-                            <a href="javascript:void(0)" class="text-bg-secondary text-white fs-6 round-40 rounded-circle me-n2 card-hover border border-2 border-white d-flex align-items-center justify-content-center">
-                                S
+                        <p class="mb-0 fw-normal">{{ postulant.dateAjout | date:'dd/MM/yyyy' }}</p>
+                    </td>
+
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <!-- <span class="badge text-bg-secondary">Product</span> -->
+                            <a *ngIf="postulant.fichierJointResponseList?.length > 0"
+                                (click)="downloadCv(postulant.fichierJointResponseList[0].url, postulant.utilisateurProfilResponse.nom)"
+                                class="badge text-bg-secondary" title="Télécharger CV">
+                                <i class="bi bi-download"></i> CV
                             </a>
-                            <a href="javascript:void(0)" class="text-bg-danger text-white fs-6 round-40 rounded-circle me-n2 card-hover border border-2 border-white d-flex align-items-center justify-content-center">
-                                D
-                            </a>
+                            <span *ngIf="postulant.fichierJointResponseList?.length === 0">-</span>
                         </div>
                     </td>
+
                     <td>
-                        <span class="badge bg-success-subtle text-success">Active</span>
+                        <div class="dropdown dropstart">
+                            <a href="javascript:void(0)" class="text-muted" id="dropdownMenuButton"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="ti ti-dots fs-5"></i>
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-3" href="javascript:void(0)"
+                                        (click)="ouvrirModal(postulant, 'ACCEPTER')" data-bs-toggle="modal"
+                                        data-bs-target="#exampleModal"><i class="fs-4 ti ti-plus"></i>Accepter</a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-3" href="javascript:void(0)"
+                                        data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                        (click)="ouvrirModal(postulant, 'REFUSER')"><i
+                                            class="fs-4 ti ti-edit"></i>Refuser</a>
+                                </li>
+
+                            </ul>
+                        </div>
                     </td>
-                    <td>
-                        <h6 class="fs-4 fw-semibold mb-0">$3.9k</h6>
-                    </td>
+
                 </tr>
-                <tr>
-                    <td>
-                        <div class="d-flex align-items-center">
-                            <img src="../assets/images/profile/user-2.jpg" class="rounded-circle" width="40" height="40">
-                            <div class="ms-3">
-                                <h6 class="fs-4 fw-semibold mb-0">Arlene McCoy</h6>
-                                <span class="fw-normal">Project Manager</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <p class="mb-0 fw-normal fs-4">Real Homes WP Theme</p>
-                    </td>
-                    <td>
-                        <div class="d-flex align-items-center">
-                            <a href="javascript:void(0)" class="text-bg-primary text-white fs-6 round-40 rounded-circle me-n2 card-hover border border-2 border-white d-flex align-items-center justify-content-center">
-                                A
-                            </a>
-                            <a href="javascript:void(0)" class="text-bg-warning text-white fs-6 round-40 rounded-circle me-n2 card-hover border border-2 border-white d-flex align-items-center justify-content-center">
-                                X
-                            </a>
-                            <a href="javascript:void(0)" class="text-bg-secondary text-white fs-6 round-40 rounded-circle me-n2 card-hover border border-2 border-white d-flex align-items-center justify-content-center">
-                                N
-                            </a>
-                        </div>
-                    </td>
-                    <td>
-                        <span class="badge bg-warning-subtle text-warning">Pending</span>
-                    </td>
-                    <td>
-                        <h6 class="fs-4 fw-semibold mb-0">$24.5k</h6>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="d-flex align-items-center">
-                            <img src="../assets/images/profile/user-6.jpg" class="rounded-circle" width="40" height="40">
-                            <div class="ms-3">
-                                <h6 class="fs-4 fw-semibold mb-0">Christopher Jamil</h6>
-                                <span class="fw-normal">Project Manager</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <p class="mb-0 fw-normal fs-4">MedicalPro WP Theme</p>
-                    </td>
-                    <td>
-                        <div class="d-flex align-items-center">
-                            <a href="javascript:void(0)" class="text-bg-danger text-white fs-6 round-40 rounded-circle me-n2 card-hover border border-2 border-white d-flex align-items-center justify-content-center">
-                                X
-                            </a>
-                        </div>
-                    </td>
-                    <td>
-                        <span class="badge bg-primary-subtle text-primary">Completed</span>
-                    </td>
-                    <td>
-                        <h6 class="fs-4 fw-semibold mb-0">$12.8k</h6>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="d-flex align-items-center">
-                            <img src="../assets/images/profile/user-4.jpg" class="rounded-circle" width="40" height="40">
-                            <div class="ms-3">
-                                <h6 class="fs-4 fw-semibold mb-0">Evelyn Pope</h6>
-                                <span class="fw-normal">Frontend Engineer</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <p class="mb-0 fw-normal fs-4">Hosting Press HTML</p>
-                    </td>
-                    <td>
-                        <div class="d-flex align-items-center">
-                            <a href="javascript:void(0)" class="text-bg-primary text-white fs-6 round-40 rounded-circle me-n2 card-hover border border-2 border-white d-flex align-items-center justify-content-center">
-                                Y
-                            </a>
-                            <a href="javascript:void(0)" class="text-bg-danger text-white fs-6 round-40 rounded-circle me-n2 card-hover border border-2 border-white d-flex align-items-center justify-content-center">
-                                X
-                            </a>
-                        </div>
-                    </td>
-                    <td>
-                        <span class="badge bg-success-subtle text-success">Active</span>
-                    </td>
-                    <td>
-                        <h6 class="fs-4 fw-semibold mb-0">$2.4k</h6>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="d-flex align-items-center">
-                            <img src="../assets/images/profile/user-5.jpg" class="rounded-circle" width="40" height="40">
-                            <div class="ms-3">
-                                <h6 class="fs-4 fw-semibold mb-0">Micheal Doe</h6>
-                                <span class="fw-normal">Content Writer</span>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <p class="mb-0 fw-normal fs-4">Hosting Press HTML</p>
-                    </td>
-                    <td>
-                        <div class="d-flex align-items-center">
-                            <a href="javascript:void(0)" class="text-bg-secondary text-white fs-6 round-40 rounded-circle me-n2 card-hover border border-2 border-white d-flex align-items-center justify-content-center">
-                                S
-                            </a>
-                        </div>
-                    </td>
-                    <td>
-                        <span class="badge bg-danger-subtle text-danger">Cancel</span>
-                    </td>
-                    <td>
-                        <h6 class="fs-4 fw-semibold mb-0">$9.3k</h6>
-                    </td>
-                </tr>
+
+
+
             </tbody>
         </table>
-          
-        
 
+    </div>
 
-</div>
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Répondre au postulant</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p>
+                        Vous êtes sur le point de <strong>{{ etatSelectionne === 'ACCEPTER' ? 'accepter' : 'refuser'
+                            }}</strong> le
+                        candidat.
+                    </p>
+                    <div class="mb-3">
+                        <label for="motif" class="form-label">Motif (facultatif mais conseillé)</label>
+                        <textarea id="motif" [(ngModel)]="motif" class="form-control" rows="3"
+                            placeholder="Ex: Très bon profil, vous serez contacté..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="button" class="btn btn-primary" (click)="envoyerReponse()">Valider</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
