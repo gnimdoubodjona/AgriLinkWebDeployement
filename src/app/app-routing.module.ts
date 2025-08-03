@@ -25,6 +25,18 @@ const routes: Routes = [
         loadChildren: () => import('./pages/recrutement/recrutement.module').then(m => m.RecrutementModule)
       },
 
+      {
+        path: 'rendezVous',
+        loadChildren: () => import('./pages/rendez-vous/rendez-vous.module').then(m => m.RendezVousModule) 
+        //canActivate: [AuthGuard]  // Protection activée
+      },
+
+      { 
+        path: 'utilisateurs', 
+        loadChildren: () => import('./pages/connexion-utilisateurs/connexion-utilisateurs.module').then(m => m.ConnexionUtilisateursModule)
+        //canActivate: [AuthGuard]  // Protection activée
+      }
+
     ]
   },
 
@@ -33,6 +45,11 @@ const routes: Routes = [
     path: '',
     loadChildren: () => import('./pages/auth/auth.module').then(m => m.AuthModule)
   },
+
+
+  // { path: 'pages', loadChildren: () => import('./pages/connexion-utilisateurs/connexion-utilisateurs.module').then(m => m.ConnexionUtilisateursModule) },
+
+  // { path: 'pages', loadChildren: () => import('./pages/rendez-vous/rendez-vous.module').then(m => m.RendezVousModule) },
 
 
 

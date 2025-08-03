@@ -6,9 +6,12 @@ import { AppComponent } from './app.component';
 import { HTTP_INTERCEPTORS, withFetch, provideHttpClient, HttpClientModule } from '@angular/common/http';
 import { TokenInterceptor } from './core/interceptor/token.interceptor';
 
+
+
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+
   ],
   imports: [
     BrowserModule,

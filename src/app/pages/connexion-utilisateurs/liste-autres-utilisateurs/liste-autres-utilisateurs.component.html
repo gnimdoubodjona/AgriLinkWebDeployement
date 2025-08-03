@@ -1,0 +1,70 @@
+<div class="body-wrapper">
+    <div class="container-fluid">
+        <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
+            <div class="card-body px-4 py-3">
+                <div class="row align-items-center">
+                    <div class="col-9">
+                        <h4 class="fw-semibold mb-8">Liste des postulants pour l'offre sélectionnée </h4>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item">
+                                    <a class="text-muted text-decoration-none" href="index.html">Accueil</a>
+                                </li>
+                                <li class="breadcrumb-item" aria-current="page">Postulants</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="col-3">
+                        <div class="text-center mb-n5">
+                            <img src="../assets/images/breadcrumb/ChatBc.png" alt="modernize-img"
+                                class="img-fluid mb-n4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-lg-4 col-md-6" *ngFor="let utilisateur of utilisateurs">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <!-- <img src="../assets/images/profile/user-3.jpg" class="rounded-1 img-fluid" width="90"> -->
+                        <img [src]="utilisateur.imageProfil || defaultImage"
+                            [alt]="utilisateur.prenoms + ' ' + utilisateur.nom" class="rounded-1 img-fluid" width="90"
+                            onerror="this.src='../assets/images/profile/user-3.jpg'" />
+                        <div class="mt-n2">
+                            <span class="badge text-bg-primary">{{ formatRole(utilisateur.role) }}</span>
+                            <h3 class="card-title mt-3">{{ utilisateur.prenoms }} {{ utilisateur.nom }}</h3>
+                            <p class="card-subtitle">{{utilisateur.adresse || 'Lomé' }}</p>
+                            <span>
+                                <a [routerLink]="['/dashboard/rendezVous/creer-rendez-vous', utilisateur.trackingId]">+Prendre
+                                    Rendez-vous</a>
+                            </span>
+                        </div>
+                        <div class="row mt-3 justify-content-center">
+                            <div class="col-6">
+                                <div class="py-2 px-3 text-bg-light rounded-4 d-flex align-items-center"
+                                    (click)="envoyerDemandeConnexion(utilisateur.trackingId)">
+                                    <span class="text-warning">
+                                        <!-- <i class="ti ti-star fs-8"></i> -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24">
+                                            <path fill="currentColor" fill-rule="evenodd"
+                                                d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2S2 6.477 2 12s4.477 10 10 10m.75-13a.75.75 0 0 0-1.5 0v2.25H9a.75.75 0 0 0 0 1.5h2.25V15a.75.75 0 0 0 1.5 0v-2.25H15a.75.75 0 0 0 0-1.5h-2.25z"
+                                                clip-rule="evenodd" />
+                                        </svg>
+                                    </span>
+                                    <div class="ms-2 text-start">
+                                        <h6 class="fw-normal text-muted mb-0">Suivre</h6>
+
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
