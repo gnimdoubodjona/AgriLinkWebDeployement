@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { UtilisateurProfilResponse } from '../models/utilisateur-profil';
 import { environment } from '../../../../environments/environment';
+import { tap } from 'rxjs/operators'; 
 
 @Injectable({
   providedIn: 'root'
@@ -25,7 +26,25 @@ export class AuthService {
     return this.http.post<any>(`${this.apiUrl}/auth/login` , body, { headers });
   }
 
+  //   const body = { email, password };
+  //   const headers = new HttpHeaders({ 'Content-Type': 'application/json' });
+    
+  //   return this.http.post<any>(`${this.apiUrl}/auth/login`, body, { headers })
+  //     .pipe(
+  //       tap((response) => {
+  //         // Stocker le token reçu du backend
+  //         if (response && response.token) {
+  //           localStorage.setItem('token', response.token);
+  //           console.log('Token stocké avec succès');
+  //         } else {
+  //           console.error('Pas de token dans la réponse:', response);
+  //         }
+  //       })
+  //     );
+  // }
+
   //recupérer le role dans le select
+  
   role(){
     const headers = new HttpHeaders({'Content-Type': 'application/json'});
     return this.http.get<any>(`${this.apiUrl}/role/all`, { headers });

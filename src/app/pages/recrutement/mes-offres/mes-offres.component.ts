@@ -7,6 +7,10 @@ import { RecrutementService } from '../service/recrutement.service';
   templateUrl: './mes-offres.component.html',
   styleUrl: './mes-offres.component.css'
 })
+
+
+
+
 export class MesOffresComponent implements OnInit{
   recrutements: RecrutementResponse[] = [];
   isLoading = true;

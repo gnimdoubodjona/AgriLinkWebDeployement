@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HTTP_INTERCEPTORS, withFetch, provideHttpClient } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, withFetch, provideHttpClient, HttpClientModule } from '@angular/common/http';
 import { TokenInterceptor } from './core/interceptor/token.interceptor';
 
 @NgModule({
@@ -12,14 +12,17 @@ import { TokenInterceptor } from './core/interceptor/token.interceptor';
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    HttpClientModule
   ],
   providers: [
     {provide:HTTP_INTERCEPTORS,useClass: TokenInterceptor, multi: true},
     //activation de fetch
-    provideHttpClient(withFetch()), 
+    // provideHttpClient(withFetch()), 
     
   ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+
+

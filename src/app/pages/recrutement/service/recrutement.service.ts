@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
 @Injectable({
   providedIn: 'root'
 })
+
 export class RecrutementService {
 
   private apiUrl = environment.BaseUrl;
@@ -84,9 +85,12 @@ export class RecrutementService {
 
   // Récupère les recrutements de l'utilisateur connecté
   getMesRecrutements(): Observable<RecrutementResponse[]> {
+    console.log('CURRENT TOKEN:', localStorage.getItem('token'));
     const headers = new HttpHeaders({'Content-Type': 'application/json'});
     return this.http.get<RecrutementResponse[]>(`${this.apiUrl}/recrutement/utilisateur/mes-recrutements`, {headers});
   }
+
+  
 
   //recupérer les reponses d'un utilisateur
   getReponsePostulation(postulantEmail: string): Observable<ReponseAuxPostulants[]> {

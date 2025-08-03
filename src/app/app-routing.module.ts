@@ -20,9 +20,9 @@ const routes: Routes = [
         loadChildren: () => import('./pages/dashboard/dashboard.module').then(m => m.DashboardModule)
       },
 
-      { 
-        path: 'recrutement', 
-        loadChildren: () => import('./pages/recrutement/recrutement.module').then(m => m.RecrutementModule) 
+      {
+        path: 'recrutement',
+        loadChildren: () => import('./pages/recrutement/recrutement.module').then(m => m.RecrutementModule)
       },
 
     ]
@@ -34,7 +34,7 @@ const routes: Routes = [
     loadChildren: () => import('./pages/auth/auth.module').then(m => m.AuthModule)
   },
 
-  
+
 
   { path: '**', redirectTo: '', pathMatch: 'full' }
 

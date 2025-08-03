@@ -9,6 +9,8 @@ import { CreerOffreComponent } from './creer-offre/creer-offre.component';
 import { FormsModule } from '@angular/forms';
 import { NgbModal, NgbModalModule } from '@ng-bootstrap/ng-bootstrap';
 import { PostulerOffreComponent } from './postuler-offre/postuler-offre.component';
+import { TableauPostulantsComponent } from './tableau-postulants/tableau-postulants.component';
+import { ReponseAuxPostulantsComponent } from './reponse-aux-postulants/reponse-aux-postulants.component';
 
 
 @NgModule({
@@ -17,7 +19,9 @@ import { PostulerOffreComponent } from './postuler-offre/postuler-offre.componen
     ListesOffresComponent,
     MesOffresComponent,
     CreerOffreComponent,
-    PostulerOffreComponent
+    PostulerOffreComponent,
+    TableauPostulantsComponent,
+    ReponseAuxPostulantsComponent
   ],
   imports: [
     CommonModule,
