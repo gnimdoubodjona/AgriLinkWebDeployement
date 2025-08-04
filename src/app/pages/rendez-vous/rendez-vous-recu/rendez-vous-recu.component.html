@@ -24,3 +24,142 @@
           </div>
         </div>
       </div>
+
+<!-- 
+      <div *ngIf="!loading && rendezVousRecus.length === 0">
+        <div class="col-md-6" *ngFor="let rdv of rendezVousRecus">
+            <div class="card">
+              <div class="card-header text-bg-info d-flex align-items-center">
+                <h4 class="card-title text-white mb-0">Title</h4>
+                <div class="card-actions cursor-pointer ms-auto d-flex button-group">
+                  <a href="javascript:void(0)" class="link text-white d-flex align-items-center"
+                    data-action="collapse">
+                    <i class="ti ti-minus fs-6"></i>
+                  </a>
+                  <a href="javascript:void(0)"
+                    class="mb-0 btn-minimize px-2 cursor-pointer text-white link d-flex align-items-center"
+                    data-action="expand">
+                    <i class="ti ti-arrows-maximize fs-6"></i>
+                  </a>
+                  <a href="javascript:void(0)"
+                    class="mb-0 link d-flex text-white align-items-center pe-0 cursor-pointer" data-action="close">
+                    <i class="ti ti-x fs-6"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="card-body collapse show">
+                <h4 class="card-title">Special title treatment</h4>
+                <p class="card-text">
+                  With supporting text below as a natural lead-in to additional content.
+                </p>
+                <p class="card-text">
+                  With supporting text below as a natural lead-in to additional content.
+                </p>
+                <p class="card-text">
+                  With supporting text below as a natural lead-in to additional content.
+                </p>
+              </div>
+            </div>
+          </div>
+      </div>
+ -->
+
+ <div *ngIf="!loading && rendezVousRecus.length === 0" class="alert alert-info">
+    <i class="bi bi-inbox"></i> Aucun rendez-vous reçu pour le moment.
+  </div>
+
+  <div *ngIf="!loading && rendezVousRecus.length > 0" class="row">
+    <div class="col-md-6 mb-4" *ngFor="let rdv of rendezVousRecus">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+          <h5 class="card-title mb-0">
+            <i class="bi bi-person-fill me-2"></i>
+            {{ rdv.utilisateurEnvoyeur.nom }} {{ rdv.utilisateurEnvoyeur.prenoms }}
+          </h5>
+          <div class="d-flex gap-2">
+            <a href="javascript:void(0)" class="text-white" title="Réduire">
+              <i class="ti ti-minus fs-6"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-white" title="Agrandir">
+              <i class="ti ti-arrows-maximize fs-6"></i>
+            </a>
+            <a href="javascript:void(0)" class="text-white" title="Fermer">
+              <i class="ti ti-x fs-6"></i>
+            </a>
+          </div>
+        </div>
+        <div class="card-body bg-light">
+          <ul class="list-unstyled mb-3">
+            <li class="mb-2">
+              <i class="bi bi-calendar-event-fill text-primary me-2"></i>
+              <strong>Date :</strong> {{ rdv.dateRdv }}
+            </li>
+            <li class="mb-2">
+              <i class="bi bi-clock-fill text-primary me-2"></i>
+              <strong>Heure :</strong> {{ rdv.heure }}
+            </li>
+            <li class="mb-2">
+              <i class="bi bi-info-circle-fill text-primary me-2"></i>
+              <strong>Motif :</strong> {{ rdv.motif }}
+            </li>
+            <li class="mb-2">
+              <i class="bi bi-envelope-fill text-primary me-2"></i>
+              <strong>Email :</strong> {{ rdv.utilisateurEnvoyeur.email }}
+            </li>
+            <!-- <li class="mb-2">
+              <i class="bi bi-chat-left-dots-fill text-primary me-2"></i>
+              <strong>Réponse :</strong> {{ rdv.reponseAssocie || 'Non précisé' }}
+            </li> -->
+            <li>
+              <i class="bi bi-calendar-plus-fill text-primary me-2"></i>
+              <strong>Ajouté le :</strong> {{ rdv.dateAjout }}
+            </li>
+          </ul>
+  
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="badge px-3 py-2 fs-6 text-uppercase bg-{{ rdv.etat === 'EN_ATTENTE' ? 'warning' : rdv.etat === 'ACCEPTE' ? 'success' : 'danger' }}">
+              {{ rdv.etat }}
+            </span>
+  
+            <button class="btn btn-outline-primary btn-sm" (click)="ouvrirModalReponse(rdv.trackingId)">
+              <i class="bi bi-reply-fill me-1"></i> Répondre
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div class="modal fade" id="modalReponse" tabindex="-1" aria-labelledby="modalReponseLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalReponseLabel">Répondre à la demande</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3">
+              <label for="etat" class="form-label">État</label>
+              <select [(ngModel)]="etatReponse" name="etat" class="form-select" required>
+                <option value="" disabled>Choisir...</option>
+                <option value="ACCEPTE">Accepter</option>
+                <option value="REFUSE">Refuser</option>
+              </select>
+            </div>
+  
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea [(ngModel)]="messageReponse" name="message" class="form-control" rows="3" placeholder="Votre message..."></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="button" class="btn btn-primary" (click)="envoyerReponse()">Envoyer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  

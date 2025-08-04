@@ -19,7 +19,8 @@ import { FormsModule } from '@angular/forms';
   imports: [
     CommonModule,
     RendezVousRoutingModule,
-    FormsModule
+    FormsModule,
+    
   ]
 })
 export class RendezVousModule { }

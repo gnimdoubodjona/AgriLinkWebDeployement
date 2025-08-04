@@ -1,26 +1,127 @@
 <div class="body-wrapper">
     <div class="container-fluid">
-  
-      <!-- Breadcrumb/Header -->
-      <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
-        <div class="card-body px-4 py-3">
-          <div class="row align-items-center">
-            <div class="col-9">
-              <h4 class="fw-semibold mb-8">Prendre Rendez-vous</h4>
-              <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                  <li class="breadcrumb-item">
-                    <a class="text-muted text-decoration-none" routerLink="/">Accueil</a>
-                  </li>
-                  <li class="breadcrumb-item" aria-current="page">Rendez-vous</li>
-                </ol>
-              </nav>
+
+        <!-- Breadcrumb/Header -->
+        <div class="card bg-info-subtle shadow-none position-relative overflow-hidden mb-4">
+            <div class="card-body px-4 py-3">
+                <div class="row align-items-center">
+                    <div class="col-9">
+                        <h4 class="fw-semibold mb-8">Prendre Rendez-vous</h4>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item">
+                                    <a class="text-muted text-decoration-none" routerLink="/">Accueil</a>
+                                </li>
+                                <li class="breadcrumb-item" aria-current="page">Rendez-vous</li>
+                            </ol>
+                        </nav>
+                    </div>
+                    <div class="col-3">
+                        <div class="text-center mb-n5">
+                            <img src="../assets/images/breadcrumb/ChatBc.png" alt="breadcrumb" class="img-fluid mb-n4">
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="col-3">
-              <div class="text-center mb-n5">
-                <img src="../assets/images/breadcrumb/ChatBc.png" alt="breadcrumb" class="img-fluid mb-n4">
+        </div>
+
+        <div *ngIf="!isLoading && rendezVousList.length === 0" class="alert alert-secondary d-flex align-items-center"
+            role="alert">
+            <i class="bi bi-calendar-x me-2"></i> Aucun rendez-vous envoyé.
+        </div>
+
+        <!-- <div class="col-md-6">
+
+
+            <div class="card">
+                <div class="card-header text-bg-success d-flex align-items-center">
+                    <h4 class="card-title text-white mb-0">Title</h4>
+                    <div class="card-actions cursor-pointer ms-auto d-flex button-group">
+                        <a href="javascript:void(0)" class="link text-white d-flex align-items-center"
+                            data-action="collapse">
+                            <i class="ti ti-minus fs-6"></i>
+                        </a>
+                        <a href="javascript:void(0)"
+                            class="mb-0 text-white btn-minimize px-2 cursor-pointer link d-flex align-items-center"
+                            data-action="expand">
+                            <i class="ti ti-arrows-maximize fs-6"></i>
+                        </a>
+                        <a href="javascript:void(0)"
+                            class="mb-0 text-white link d-flex align-items-center pe-0 cursor-pointer"
+                            data-action="close">
+                            <i class="ti ti-x fs-6"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body collapse show">
+                    <h4 class="card-title">Special title treatment</h4>
+                    <p class="card-text">
+                        With supporting text below as a natural lead-in to additional content.
+                    </p>
+                    <p class="card-text">
+                        With supporting text below as a natural lead-in to additional content.
+                    </p>
+                    <p class="card-text">
+                        With supporting text below as a natural lead-in to additional content.
+                    </p>
+                </div>
+            </div>
+        </div> -->
+
+
+        <div class="row" *ngIf="rendezVousList.length > 0">
+            <div class="col-md-6 mb-4" *ngFor="let rdv of rendezVousList">
+              <div class="card shadow-sm">
+                <div class="card-header text-bg-success d-flex align-items-center">
+                  <h4 class="card-title text-white mb-0">
+                    {{ rdv.utilisateurReceveur.prenoms }} {{ rdv.utilisateurReceveur.nom }}
+                    <span class="ms-2 text-light small">({{ rdv.utilisateurReceveur.email }})</span>
+                  </h4>
+                  <div class="card-actions ms-auto d-flex align-items-center">
+                    <a href="javascript:void(0)" class="text-white me-2" data-action="collapse">
+                      <i class="ti ti-minus fs-6"></i>
+                    </a>
+                    <a href="javascript:void(0)" class="text-white me-2" data-action="expand">
+                      <i class="ti ti-arrows-maximize fs-6"></i>
+                    </a>
+                    <a href="javascript:void(0)" class="text-white" data-action="close">
+                      <i class="ti ti-x fs-6"></i>
+                    </a>
+                  </div>
+                </div>
+                <div class="card-body collapse show">
+                  <p class="card-text mb-2">
+                    <i class="bi bi-chat-text me-2 text-info"></i>
+                    <strong>Motif :</strong> {{ rdv.motif }}
+                  </p>
+                  <p class="card-text mb-2">
+                    <i class="bi bi-calendar-event me-2 text-success"></i>
+                    <strong>Date du RDV :</strong> {{ rdv.dateRdv }} à {{ rdv.heure }}
+                  </p>
+                  <p class="card-text mb-2">
+                    <i class="bi bi-info-circle me-2 text-warning"></i>
+                    <strong>État :</strong> {{ rdv.etat }}
+                  </p>
+                  <p class="card-text mb-2">
+                    <i class="bi bi-clock me-2 text-muted"></i>
+                    <strong>Ajouté le :</strong> {{ rdv.dateAjout }}
+                  </p>
+          
+                  <ng-container *ngIf="rdv.reponseAssocie && rdv.reponseAssocie.trim() !== 'null'; else noResponse">
+                    <p class="card-text mb-2">
+                      <i class="bi bi-reply me-2 text-primary"></i>
+                      <strong>Réponse :</strong> {{ rdv.reponseAssocie }}
+                    </p>
+                  </ng-container>
+          
+                  <ng-template #noResponse>
+                    <p class="card-text text-muted">
+                      <i class="bi bi-info-circle me-2"></i>
+                      Aucune réponse reçue pour le moment.
+                    </p>
+                  </ng-template>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </div>
+          
